@@ -28,6 +28,14 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	UInputAction* Scroll;
 	
+	///Fuck this game honestly
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UInputAction* ScrollUp;
+	
+	///So tired of having to do this bullshit.
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UInputAction* ScrollDown;
+	
 	///Aux key, R by default
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	UInputAction* AuxKey;

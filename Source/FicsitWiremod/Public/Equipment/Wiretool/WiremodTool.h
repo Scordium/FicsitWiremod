@@ -36,8 +36,11 @@ class FICSITWIREMOD_API AWiremodTool : public AWiremodBaseTool
 public:
 	virtual void Tick(float DeltaSeconds) override
 	{
+		Super::Tick(DeltaSeconds);
 		if(!IsLocallyControlled()) return;
 		if(!Widget.GetObject()) return;
+		
+		
 		
 		if(!HasSelectedConnection())
 		{
@@ -325,7 +328,8 @@ protected:
 			auto InputsContext = GetFirstContextOfType<UCircuitryInputMappings>();
 			EnhancedInput->BindAction(InputsContext->PrimaryKey, ETriggerEvent::Triggered, this, &AWiremodTool::OnConnectionSelected);
 			EnhancedInput->BindAction(InputsContext->SecondaryKey, ETriggerEvent::Triggered, this, &AWiremodTool::OnScrollDown);
-			EnhancedInput->BindAction(InputsContext->Scroll, ETriggerEvent::Triggered, this, &AWiremodTool::OnScroll);
+			EnhancedInput->BindAction(InputsContext->ScrollDown, ETriggerEvent::Triggered, this, &AWiremodTool::OnScrollDown);
+			EnhancedInput->BindAction(InputsContext->ScrollUp, ETriggerEvent::Triggered, this, &AWiremodTool::OnScrollUp);
 			EnhancedInput->BindAction(InputsContext->AuxKey, ETriggerEvent::Triggered, this, &AWiremodTool::OnResetPressed);
 			EnhancedInput->BindAction(InputsContext->SpecialAction1, ETriggerEvent::Triggered, this, &AWiremodTool::OnSwitchSnapMode);
 			EnhancedInput->BindAction(InputsContext->SpecialAction2, ETriggerEvent::Triggered, this, &AWiremodTool::OnSwitchConnectMode);

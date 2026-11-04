@@ -43,6 +43,7 @@ public:
 
 	virtual void Tick(float DeltaSeconds) override
 	{
+		Super::Tick(DeltaSeconds);
 		bool SuccessfulHit;
 		FVector Location;
 		AActor* HitActor = GetTargetLookAt(10000000, ETraceTypeQuery::TraceTypeQuery1, Location, SuccessfulHit);

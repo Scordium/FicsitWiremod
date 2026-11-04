@@ -14,13 +14,13 @@ struct FCircuitryItemDescriptorFilterRule : public FCircuitryFilterRule
 
 public:
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	TArray<TSubclassOf<UFGItemDescriptor>> Value = TArray<TSubclassOf<UFGItemDescriptor>>();
 
 	/*
 	 * Inverse mode means that this rule should not pass if value array contains the provided input value
 	 */
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	bool InverseMode = false;
 
 	bool CheckFilterMatch(TSubclassOf<UFGItemDescriptor> Other, bool IfUnused = false) const
@@ -61,13 +61,13 @@ struct FCircuitryItemFilterRule : public FCircuitryFilterRule
 
 public:
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryItemDescriptorFilterRule DescriptorFilter;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryNumberFilterRule AmountFilter;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	TEnumAsByte<ECircuitryFilterMultiRuleType> FilterType = CFRT_OR;
 
 	bool Predicate_Amount(const FItemAmount& Other) const { return CheckFilterMatch(Other.ItemClass, Other.Amount, true); }

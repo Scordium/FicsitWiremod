@@ -10,16 +10,16 @@ struct FCircuitryVectorFilterRule : public FCircuitryFilterRule
 
 public:
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryNumberFilterRule FilterX;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryNumberFilterRule FilterY;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryNumberFilterRule FilterZ;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	TEnumAsByte<ECircuitryFilterMultiRuleType> FilterType = CFRT_OR;
 
 	bool CheckFilterMatch(const FVector& Other, bool IfUnused = false) const

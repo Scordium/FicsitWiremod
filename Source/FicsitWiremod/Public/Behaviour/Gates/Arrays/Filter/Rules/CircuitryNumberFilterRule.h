@@ -23,13 +23,13 @@ struct FCircuitryNumberFilterRule : public FCircuitryFilterRule
 
 public:
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	TEnumAsByte<ENumberFilterRuleType> FilterRuleType = NFRT_GreaterThan;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	double Value = 0;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	double AuxValue = 1;
 
 	bool CheckFilterMatch(double CompareValue, bool IfUnused = false) const

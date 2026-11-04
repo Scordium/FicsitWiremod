@@ -1,8 +1,8 @@
 {
 	"FileVersion": 3,
 	"Version": 14,
-	"VersionName": "14.1.62",
-	"SemVersion": "14.1.62",
+	"VersionName": "14.1.64",
+	"SemVersion": "14.1.64",
 	"FriendlyName": "Circuitry - Logic Gates and More",
 	"Description": "Create cool control circuits and contraptions using logic gates, sensors, and other stuff!",
 	"Category": "Modding",
@@ -36,5 +36,5 @@
 			"Enabled": true
 		}
 	],
-	"GameVersion": ">=502094"
+	"GameVersion": ">=517554"
 }

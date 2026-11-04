@@ -19,11 +19,11 @@ public:
 		auto Y = GetConnection(1).GetFloat();
 		auto Z = GetConnection(2).GetFloat();
 		auto MinX = GetConnection(3).GetFloat();
-		auto MaxX = GetConnection(4).GetFloat();
+		auto MaxX = GetConnection(4).GetFloat(1);
 		auto MinY = GetConnection(5).GetFloat();
-		auto MaxY = GetConnection(6).GetFloat();
+		auto MaxY = GetConnection(6).GetFloat(1);
 		auto MinZ = GetConnection(7).GetFloat();
-		auto MaxZ = GetConnection(8).GetFloat();
+		auto MaxZ = GetConnection(8).GetFloat(1);
 		
 		Out = UKismetAnimationLibrary::K2_MakePerlinNoiseVectorAndRemap(X, Y, Z, MinX, MaxX, MinY, MaxY, MinZ, MaxZ);
 	}

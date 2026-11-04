@@ -61,7 +61,7 @@ public:
 			auto Out = TArray<FBuildingConnection>();
 			for(auto& Value : Saved.Values)
 			{
-				Out.Add(FBuildingConnection(Value.Name, Value.Name, Value.Value->ConnectionType));
+				Out.Add(FBuildingConnection(Value.Name, Value.Name, IsValid(Value.Value) ? Value.Value->ConnectionType.GetValue() : EConnectionType::Unknown));
 			}
 
 			return Out;

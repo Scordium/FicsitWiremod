@@ -14,6 +14,35 @@ class FICSITWIREMOD_API AArrayFilter : public AFGWiremodBuildable, public IDynam
 	GENERATED_BODY()
 
 public:
+	UFUNCTION(BlueprintCallable)
+	void SetFilter(const FCircuitryArrayFilterData& NewFilterData, UObject* Setter)
+	{
+		PERMISSION_CHECK(Setter);
+		
+		if(FilterData != NewFilterData)
+		{
+			FilterData = NewFilterData;
+			if (Out) Out->SetFilter(FilterData);
+		}
+	}
+	
+	virtual UObject* GetValue_Implementation(const FString& ValueName) override { return Out; }
+
+	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override
+	{
+		Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+
+		DOREPLIFETIME(ThisClass, Out);
+	}
+
+	virtual void GatherReplicatedObjects_Implementation(TArray<UObject*>& Output) override
+	{
+		Super::GatherReplicatedObjects_Implementation(Output);
+		Output.Add(Out);
+	}
+	
+	
+protected:
 	virtual void ServerProcess_Implementation(double DeltaTime) override
 	{
 		const auto& Connection = GetConnection(0);
@@ -30,32 +59,11 @@ public:
 			SetOutputType(0, Out->ConnectionType);
 		}
 	}
-
-	virtual UObject* GetValue_Implementation(const FString& ValueName) override { return Out; }
-
-	virtual void GetLifetimeReplicatedProps(TArray<class FLifetimeProperty>& OutLifetimeProps) const override
+	
+	virtual void BeginPlay() override
 	{
-		Super::GetLifetimeReplicatedProps(OutLifetimeProps);
-
-		DOREPLIFETIME(ThisClass, Out);
-	}
-
-	virtual void GatherReplicatedObjects_Implementation(TArray<UObject*>& Output) override
-	{
-		Super::GatherReplicatedObjects_Implementation(Output);
-		Output.Add(Out);
-	}
-
-	UFUNCTION(BlueprintCallable)
-	void SetFilter(const FCircuitryArrayFilterData& NewFilterData, UObject* Setter)
-	{
-		PERMISSION_CHECK(Setter);
-		
-		if(FilterData != NewFilterData)
-		{
-			FilterData = NewFilterData;
-			if (Out) Out->SetFilter(FilterData);
-		}
+		Super::BeginPlay();
+		if (Out) Out->SetFilter(FilterData);
 	}
 	
 	UPROPERTY(Replicated, BlueprintReadWrite, SaveGame)

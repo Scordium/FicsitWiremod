@@ -15,6 +15,15 @@ class FICSITWIREMOD_API AWiremodBaseTool : public AFGEquipment
 	GENERATED_BODY()
 
 public:
+	
+	virtual void Tick(float DeltaSeconds) override
+	{
+		if (IsLocallyControlled() && Cast<AFGPlayerController>(GetInstigatorController())->NeedRespawn())
+		{
+			UnEquip();
+			return;
+		}
+	}
 
 	UFUNCTION(BlueprintCallable)
 	void SetOutline(AActor* Object, EOutlineColor Color = EOutlineColor::OC_USABLE);

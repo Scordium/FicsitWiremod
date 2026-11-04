@@ -14,19 +14,19 @@ struct FCircuitryRecipeFilterRule : public FCircuitryFilterRule
 
 public:
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryItemFilterRule IngredientsFilter;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryItemFilterRule ProductsFilter;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	TEnumAsByte<ECircuitryFilterMultiRuleType> FilterType = CFRT_OR;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	TEnumAsByte<ECircuitryFilterArrayMatchType> IngredientsFilterType = CFAMT_ANY;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	TEnumAsByte<ECircuitryFilterArrayMatchType> ProductsFilterType = CFAMT_ANY;
 
 	bool CheckFilterMatch(TSubclassOf<UFGRecipe> Recipe, bool IfUnused = false) const

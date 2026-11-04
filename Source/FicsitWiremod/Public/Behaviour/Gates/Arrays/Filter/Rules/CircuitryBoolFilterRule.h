@@ -9,7 +9,7 @@ struct FCircuitryBoolFilterRule : public FCircuitryFilterRule
 
 public:
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	bool Value = true;
 
 	bool CheckFilterMatch(bool Other, bool IfUnused = false) const

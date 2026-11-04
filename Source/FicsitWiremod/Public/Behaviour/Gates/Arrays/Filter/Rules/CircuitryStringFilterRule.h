@@ -25,13 +25,13 @@ struct FCircuitryStringFilterRule : public FCircuitryFilterRule
 
 public:
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FString Value = "";
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	TEnumAsByte<EStringFilterRuleType> RuleType = SFRT_Contains;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	bool CaseSensitive = false;
 
 	bool CheckFilterMatch(const FString& Other, bool IfUnused = false) const

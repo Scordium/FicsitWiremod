@@ -28,7 +28,7 @@ struct FCircuitryFilterRule
 	GENERATED_BODY()
 
 public:
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	bool RuleUsed = false;
 	
 };

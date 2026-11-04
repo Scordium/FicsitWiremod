@@ -11,19 +11,19 @@ struct FCircuitryColorFilterRule : public FCircuitryFilterRule
 
 public:
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryNumberFilterRule FilterR;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryNumberFilterRule FilterG;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryNumberFilterRule FilterB;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	FCircuitryNumberFilterRule FilterA;
 
-	UPROPERTY(BlueprintReadWrite)
+	UPROPERTY(BlueprintReadWrite, SaveGame)
 	TEnumAsByte<ECircuitryFilterMultiRuleType> FilterType = CFRT_OR;
 
 	bool CheckFilterMatch(const FLinearColor& Other, bool IfUnused = false) const
